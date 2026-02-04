@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Issue Certificate | Index0</title>
+  <meta name="description" content="Issue a new certificate with unique ID for Index0 programs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="hidden md:flex items-center gap-3">
+        <span class="small text-muted">Admin Console</span>
+        <span class="small">Signed in as <span data-auth-email>Admin</span></span>
+        <a class="btn btn-outline" href="admin-certificates.html">Certificates</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <div class="md:hidden flex items-center gap-2">
+        <a class="btn btn-outline" href="admin-certificates.html">Back</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section pt-10 pb-16" data-admin-certificate-issue>
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[280px_1fr] gap-8 items-start">
+      <aside class="card lg:sticky lg:top-24">
+        <div class="eyebrow">Certificate Issuance</div>
+        <h3 class="mb-2">Critical Action</h3>
+        <p class="small text-muted">Issue only after academic completion is verified. Certificates are public trust artifacts.</p>
+        <div class="divider"></div>
+        <nav class="portal-nav" aria-label="Admin navigation">
+          <a class="portal-nav-link" href="admin-dashboard.html" data-admin-nav>Dashboard</a>
+          <a class="portal-nav-link" href="admin-students.html" data-admin-nav>Students</a>
+          <a class="portal-nav-link" href="admin-programs.html" data-admin-nav>Programs</a>
+          <a class="portal-nav-link" href="admin-enrollments.html" data-admin-nav>Enrollments</a>
+          <a class="portal-nav-link" href="admin-certificates.html" data-admin-nav aria-current="page">Certificates</a>
+        </nav>
+        <div class="divider"></div>
+        <div class="grid gap-3">
+          <a class="btn btn-outline w-full" href="admin-certificates.html">Back to Ledger</a>
+          <a class="btn btn-outline w-full" href="../verify.html" target="_blank" rel="noopener">Public Verification</a>
+        </div>
+      </aside>
+
+      <div class="grid gap-6">
+        <section class="card">
+          <div class="eyebrow">Issue Certificate</div>
+          <h1 class="mb-2">Create a verifiable credential</h1>
+          <p class="lead">The system generates a unique certificate ID and stores a public verification record.</p>
+          <div class="divider"></div>
+
+          <form class="grid gap-4 max-w-3xl" data-issue-form>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-field">
+                <label class="small weight-semibold" for="issueStudent">Student</label>
+                <select class="input" id="issueStudent" data-issue-student></select>
+              </div>
+              <div class="form-field">
+                <label class="small weight-semibold" for="issueProgram">Completed Program</label>
+                <select class="input" id="issueProgram" data-issue-program></select>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-field">
+                <label class="small weight-semibold" for="issueDate">Issue Date</label>
+                <input class="input" id="issueDate" type="date" data-issue-date />
+              </div>
+              <div class="notice">
+                Certificates are immutable after issuance. Revocation preserves the record permanently.
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Issue Certificate</button>
+            <div class="status" data-issue-status aria-live="polite">Loading students and programs...</div>
+          </form>
+        </section>
+
+        <div class="grid gap-6" data-issue-result></div>
+
+        <section class="card">
+          <div class="eyebrow">Policy Reminder</div>
+          <h3 class="mb-2">Do not issue prematurely</h3>
+          <p class="small">Issue certificates only after completion criteria are met. If a certificate must be corrected, revoke the old record and issue a new one with a new ID.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="small text-muted">Index0 | Certificate Issuance</div>
+      <div class="small text-muted">All issuance and revocation is enforced by admin-only backend routes.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/admin/common.js"></script>
+  <script src="../assets/js/admin/certificate-issue.js"></script>
+</body>
+</html>
+
+

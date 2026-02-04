@@ -1,0 +1,13 @@
+﻿from fastapi import APIRouter, Depends
+from app.dependencies.auth import get_current_user
+
+router = APIRouter()
+
+
+@router.get("/me")
+def me(user: dict = Depends(get_current_user)) -> dict:
+    return {
+        "user_id": user.get("sub"),
+        "email": user.get("email"),
+        "role": user.get("role")
+    }

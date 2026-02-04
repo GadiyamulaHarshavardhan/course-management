@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Certificates | Index0</title>
+  <meta name="description" content="View and verify your Index0 certificates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="hidden md:flex items-center gap-3">
+        <span class="small text-muted">Student Portal</span>
+        <span class="small">Signed in as <span data-auth-email>Student</span></span>
+        <a class="btn btn-outline" href="dashboard.html">Dashboard</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <a class="md:hidden btn btn-outline" href="dashboard.html">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="section pt-10 pb-16" data-student-certificates>
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[280px_1fr] gap-8 items-start">
+      <aside class="card lg:sticky lg:top-24">
+        <div class="eyebrow">Certificates</div>
+        <h3 class="mb-2">Certificate Records</h3>
+        <p class="small text-muted">Download a printable certificate and verify status publicly by ID.</p>
+        <div class="divider"></div>
+        <nav class="portal-nav" aria-label="Student navigation">
+          <a class="portal-nav-link" href="dashboard.html">Overview</a>
+          <a class="portal-nav-link" href="programs.html">Browse Programs</a>
+          <a class="portal-nav-link" href="my-programs.html">My Programs</a>
+          <a class="portal-nav-link" href="certificates.html" aria-current="page">Certificates</a>
+          <a class="portal-nav-link" href="profile.html">Profile</a>
+          <a class="portal-nav-link hidden" href="../admin/admin-dashboard.html" data-admin-only>Admin Console</a>
+        </nav>
+        <div class="divider"></div>
+        <div class="notice">
+          Certificate verification remains public and does not require login.
+        </div>
+      </aside>
+
+      <div class="grid gap-6">
+        <section class="card">
+          <div class="eyebrow">My Certificates</div>
+          <h1 class="mb-2">Issued credentials</h1>
+          <p class="lead">Every certificate includes a unique ID and a public verification record.</p>
+          <div class="divider"></div>
+          <div class="grid md:grid-cols-2 gap-3">
+            <a class="btn btn-outline w-full" href="../verify.html">Open Public Verification</a>
+            <a class="btn btn-primary w-full" href="programs.html">Browse Programs</a>
+          </div>
+          <div class="status mt-4" data-certificates-status aria-live="polite">Loading certificates...</div>
+        </section>
+
+        <section class="grid lg:grid-cols-2 gap-6" data-certificates-grid></section>
+        <p class="small text-muted hidden" data-certificates-empty>No certificates have been issued yet.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="small text-muted">Index0 | Certificates</div>
+      <div class="small text-muted">Verification is always public for trust.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/session.js"></script>
+  <script src="../assets/js/student/common.js"></script>
+  <script src="../assets/js/student/certificates.js"></script>
+</body>
+</html>
+
+
+
+

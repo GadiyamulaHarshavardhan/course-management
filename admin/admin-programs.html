@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Program Management | Index0</title>
+  <meta name="description" content="Admin program management for Index0 offerings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="hidden md:flex items-center gap-3">
+        <span class="small text-muted">Admin Console</span>
+        <span class="small">Signed in as <span data-auth-email>Admin</span></span>
+        <a class="btn btn-outline" href="admin-dashboard.html">Dashboard</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <div class="md:hidden flex items-center gap-2">
+        <a class="btn btn-outline" href="admin-dashboard.html">Dashboard</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section pt-10 pb-16" data-admin-programs>
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[280px_1fr] gap-8 items-start">
+      <aside class="card lg:sticky lg:top-24">
+        <div class="eyebrow">Program Management</div>
+        <h3 class="mb-2">Academic Offerings</h3>
+        <p class="small text-muted">Create, edit, and archive programs. Archived programs are hidden from students.</p>
+        <div class="divider"></div>
+        <nav class="portal-nav" aria-label="Admin navigation">
+          <a class="portal-nav-link" href="admin-dashboard.html" data-admin-nav>Dashboard</a>
+          <a class="portal-nav-link" href="admin-students.html" data-admin-nav>Students</a>
+          <a class="portal-nav-link" href="admin-programs.html" data-admin-nav aria-current="page">Programs</a>
+          <a class="portal-nav-link" href="admin-enrollments.html" data-admin-nav>Enrollments</a>
+          <a class="portal-nav-link" href="admin-certificates.html" data-admin-nav>Certificates</a>
+        </nav>
+        <div class="divider"></div>
+        <a class="btn btn-primary w-full" href="admin-program-create.html">Create Program</a>
+      </aside>
+
+      <div class="grid gap-6">
+        <section class="card">
+          <div class="eyebrow">Programs</div>
+          <h1 class="mb-2">Program list</h1>
+          <p class="lead">Programs appear instantly to students when active. Archive to remove from public catalog.</p>
+          <div class="divider"></div>
+          <div class="grid md:grid-cols-2 gap-4 items-end">
+            <div class="form-field">
+              <label class="small weight-semibold" for="programSearch">Search</label>
+              <input class="input" id="programSearch" type="search" placeholder="Search by name or code" data-admin-programs-search />
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <a class="btn btn-outline w-full" href="admin-program-create.html">Create Program</a>
+              <a class="btn btn-outline w-full" href="../courses.html">Public Catalog</a>
+            </div>
+          </div>
+          <div class="status mt-4" data-admin-programs-status aria-live="polite">Loading programs...</div>
+        </section>
+
+        <section class="card">
+          <div class="overflow-x-auto">
+            <table class="table-shell">
+              <thead>
+                <tr>
+                  <th>Program</th>
+                  <th>Type</th>
+                  <th>Price</th>
+                  <th>Code</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody data-admin-programs-body></tbody>
+            </table>
+          </div>
+          <p class="small text-muted hidden mt-3" data-admin-programs-empty>No programs found.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="small text-muted">Index0 | Admin Programs</div>
+      <div class="small text-muted">Archive programs instead of deleting to preserve audit history.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/admin/common.js"></script>
+  <script src="../assets/js/admin/programs.js"></script>
+</body>
+</html>
+
+

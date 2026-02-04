@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Program | Index0</title>
+  <meta name="description" content="Create or edit an Index0 program offering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="hidden md:flex items-center gap-3">
+        <span class="small text-muted">Admin Console</span>
+        <span class="small">Signed in as <span data-auth-email>Admin</span></span>
+        <a class="btn btn-outline" href="admin-programs.html">Programs</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <div class="md:hidden flex items-center gap-2">
+        <a class="btn btn-outline" href="admin-programs.html">Back</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section pt-10 pb-16" data-admin-program-create>
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[280px_1fr] gap-8 items-start">
+      <aside class="card lg:sticky lg:top-24">
+        <div class="eyebrow">Program Editor</div>
+        <h3 class="mb-2">Create / Update</h3>
+        <p class="small text-muted">Programs are published instantly when active. Archive to remove from catalogs.</p>
+        <div class="divider"></div>
+        <nav class="portal-nav" aria-label="Admin navigation">
+          <a class="portal-nav-link" href="admin-dashboard.html" data-admin-nav>Dashboard</a>
+          <a class="portal-nav-link" href="admin-students.html" data-admin-nav>Students</a>
+          <a class="portal-nav-link" href="admin-programs.html" data-admin-nav aria-current="page">Programs</a>
+          <a class="portal-nav-link" href="admin-enrollments.html" data-admin-nav>Enrollments</a>
+          <a class="portal-nav-link" href="admin-certificates.html" data-admin-nav>Certificates</a>
+        </nav>
+        <div class="divider"></div>
+        <a class="btn btn-outline w-full" href="admin-programs.html">Back to Programs</a>
+      </aside>
+
+      <div class="grid gap-6">
+        <section class="card">
+          <div class="eyebrow">Program</div>
+          <h1 class="mb-2" data-program-create-heading>Create program</h1>
+          <p class="lead" data-program-create-note>Programs become available instantly to students once active.</p>
+          <div class="divider"></div>
+
+          <form class="grid gap-4 max-w-3xl" data-program-create-form>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-field">
+                <label class="small weight-semibold" for="programName">Title</label>
+                <input class="input" id="programName" name="name" required />
+              </div>
+              <div class="form-field">
+                <label class="small weight-semibold" for="programCode">Program Code</label>
+                <input class="input mono" id="programCode" name="program_code" placeholder="IDX0-CRS-ACE" required />
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="form-field">
+                <label class="small weight-semibold" for="programType">Type</label>
+                <select class="input" id="programType" name="program_type" required>
+                  <option value="course">Course</option>
+                  <option value="internship">Internship</option>
+                  <option value="project">Project</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="small weight-semibold" for="programDuration">Duration (weeks)</label>
+                <input class="input" id="programDuration" name="duration_weeks" type="number" min="1" placeholder="8" />
+              </div>
+              <div class="form-field">
+                <label class="small weight-semibold" for="programDelivery">Delivery</label>
+                <input class="input" id="programDelivery" name="delivery_mode" placeholder="Hybrid" />
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="form-field">
+                <label class="small weight-semibold" for="programPrice">Price (INR)</label>
+                <input class="input" id="programPrice" name="price_inr" type="number" min="0" placeholder="0 for free" />
+              </div>
+              <div class="form-field">
+                <label class="small weight-semibold" for="programStatus">Status</label>
+                <select class="input" id="programStatus" name="is_active">
+                  <option value="true">Active (Visible)</option>
+                  <option value="false">Archived (Hidden)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="small weight-semibold" for="programDescription">Description</label>
+              <textarea class="input" id="programDescription" name="description" rows="5" placeholder="Write an academic description, outcomes, and cohort expectations."></textarea>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+              <button class="btn btn-primary w-full" type="submit">Save Program</button>
+              <a class="btn btn-outline w-full" href="admin-programs.html">Cancel</a>
+            </div>
+
+            <div class="status" data-program-create-status aria-live="polite">Preparing form...</div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="eyebrow">Publishing Notes</div>
+          <h3 class="mb-2">Academic controls</h3>
+          <p class="small">Use clear titles and codes for audit trails. Archive instead of deleting programs to preserve historical references.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="small text-muted">Index0 | Program Editor</div>
+      <div class="small text-muted">Programs update instantly for students when active.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/admin/common.js"></script>
+  <script src="../assets/js/admin/program-create.js"></script>
+</body>
+</html>
+
+

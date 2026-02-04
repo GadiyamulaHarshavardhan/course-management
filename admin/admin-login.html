@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Sign In | Index0</title>
+  <meta name="description" content="Secure admin access for Index0 governance and certificate control." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="hidden md:flex items-center gap-3">
+        <a class="btn btn-outline" href="../verify.html">Verify Certificate</a>
+        <a class="btn btn-outline" href="../login.html">Student Sign In</a>
+      </div>
+      <a class="md:hidden btn btn-outline" href="../login.html">Student</a>
+    </div>
+  </header>
+
+  <main class="section" data-admin-login>
+    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-start">
+      <section>
+        <div class="eyebrow">Governance Console</div>
+        <h1 class="mb-4">Admin access for programs and certificates.</h1>
+        <p class="lead">This portal is restricted to Index0 internal administrators. Every action is protected by Supabase Auth and enforced by the backend.</p>
+        <div class="divider"></div>
+        <div class="notice">
+          Certificates are public trust artifacts. Issuance and revocation must be handled with academic rigor.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="eyebrow">Admin Sign In</div>
+        <h2 class="mb-2">Authenticate</h2>
+        <p class="small text-muted">Use your administrator account to continue.</p>
+        <div class="divider"></div>
+
+        <div class="grid gap-3">
+          <button class="btn btn-outline" type="button" data-auth-provider="google">Continue with Google</button>
+        </div>
+        <p class="small text-muted mt-3">Single sign-on requires administrator configuration.</p>
+        <div class="divider"></div>
+
+        <form class="grid gap-4" data-admin-login-form>
+          <div class="form-field">
+            <label class="small weight-semibold" for="adminEmail">Email Address</label>
+            <input class="input" id="adminEmail" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-field">
+            <label class="small weight-semibold" for="adminPassword">Password</label>
+            <input class="input" id="adminPassword" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Sign In</button>
+          <div class="status" data-admin-login-status aria-live="polite">Enter your administrator credentials to continue.</div>
+          <button class="btn btn-outline hidden" type="button" data-admin-login-resend>Resend confirmation email</button>
+          <p class="small text-muted">Need a student account? <a href="../signup.html" class="weight-semibold">Create one here</a>.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-8">
+      <div>
+        <div class="brand-mark mb-3">Index0</div>
+        <p>Engineering education and research programs with public credential verification.</p>
+      </div>
+      <div>
+        <div class="footer-title">Programs</div>
+        <a class="footer-link" href="../courses.html">Courses</a>
+        <a class="footer-link" href="../internships.html">Internships</a>
+        <a class="footer-link" href="../projects.html">Research Projects</a>
+      </div>
+      <div>
+        <div class="footer-title">Trust</div>
+        <a class="footer-link" href="../verify.html">Certificate Verification</a>
+        <a class="footer-link" href="../about.html">Governance</a>
+      </div>
+      <div>
+        <div class="footer-title">Student Access</div>
+        <a class="footer-link" href="../login.html">Sign In</a>
+        <a class="footer-link" href="../signup.html">Create Account</a>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <span class="footer-link">contact@index0.tech</span>
+        <span class="footer-link">Institutional partnerships</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/admin/common.js"></script>
+  <script src="../assets/js/admin/login.js"></script>
+</body>
+</html>
+
+

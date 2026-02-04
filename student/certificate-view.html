@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Certificate Preview | Index0</title>
+  <meta name="description" content="View and print your Index0 certificate with verification link." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="flex items-center gap-3">
+        <a class="btn btn-outline" href="certificates.html">Back to Certificates</a>
+        <button class="btn btn-primary" type="button" data-certificate-print>Print or Save as PDF</button>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section pt-10 pb-16" data-certificate-view>
+    <div class="max-w-4xl mx-auto px-6 grid gap-6">
+      <div class="status" data-certificate-status aria-live="polite">Loading certificate...</div>
+
+      <section class="certificate-sheet" aria-label="Certificate">
+        <div class="certificate-mark">
+          <div>
+            <div class="eyebrow">Verified Credential</div>
+            <div class="brand-mark">Index0</div>
+          </div>
+          <div class="portal-inline">
+            <span data-certificate-state></span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid gap-6">
+          <div>
+            <h1 class="mb-2">Certificate of Completion</h1>
+            <p class="lead">Issued upon verified completion of the program requirements.</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid gap-4">
+              <div>
+                <div class="eyebrow">Student</div>
+                <h2 data-certificate-student>--</h2>
+              </div>
+              <div>
+                <div class="eyebrow">Program</div>
+                <h3 data-certificate-program>--</h3>
+              </div>
+              <div class="grid gap-2">
+                <div class="portal-inline">
+                  <span class="small text-muted">Issue Date</span>
+                  <span class="weight-semibold" data-certificate-issued>--</span>
+                </div>
+                <div class="portal-inline">
+                  <span class="small text-muted">Certificate ID</span>
+                  <span class="mono" data-certificate-id>--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid gap-4">
+              <div class="certificate-qr" data-certificate-qr aria-label="Verification QR"></div>
+              <div class="small text-muted">
+                Verify at:
+                <a class="mono weight-semibold" href="#" target="_blank" rel="noopener" data-certificate-verify-url>--</a>
+              </div>
+              <div class="notice">
+                This certificate remains publicly verifiable. Revoked credentials will be reflected immediately on the verification record.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="eyebrow">Public Trust</div>
+        <h3 class="mb-2">Verification</h3>
+        <p class="small">Share the certificate ID or verification link with institutions for public validation.</p>
+        <div class="divider"></div>
+        <a class="btn btn-outline" href="../verify.html">Open Public Verification</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="small text-muted">Index0 | Credential Preview</div>
+      <div class="small text-muted">Always verify via certificate ID.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/session.js"></script>
+  <script src="../assets/js/student/common.js"></script>
+  <script src="../assets/js/vendor/qrcode.min.js"></script>
+  <script src="../assets/js/student/certificate-view.js"></script>
+</body>
+</html>
+
+

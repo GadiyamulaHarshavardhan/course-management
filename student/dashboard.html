@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Dashboard | Index0</title>
+  <meta name="description" content="Student dashboard for Index0 enrollments and certificates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="hidden md:flex items-center gap-3">
+        <span class="small text-muted">Student Portal</span>
+        <span class="small">Signed in as <span data-auth-email>Student</span></span>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <a class="md:hidden btn btn-outline" href="profile.html">Profile</a>
+    </div>
+  </header>
+
+  <main class="section pt-10 pb-16" data-student-dashboard>
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[280px_1fr] gap-8 items-start">
+      <aside class="card lg:sticky lg:top-24">
+        <div class="eyebrow">Workspace</div>
+        <h3 class="mb-2">Student Dashboard</h3>
+        <p class="small text-muted">Track enrollments, certificates, and profile information.</p>
+        <div class="divider"></div>
+        <nav class="portal-nav" aria-label="Student navigation">
+          <a class="portal-nav-link" href="dashboard.html" aria-current="page">Overview</a>
+          <a class="portal-nav-link" href="programs.html">Browse Programs</a>
+          <a class="portal-nav-link" href="my-programs.html">My Programs</a>
+          <a class="portal-nav-link" href="certificates.html">Certificates</a>
+          <a class="portal-nav-link" href="profile.html">Profile</a>
+          <a class="portal-nav-link hidden" href="../admin/admin-dashboard.html" data-admin-only>Admin Console</a>
+        </nav>
+        <div class="divider"></div>
+        <a class="btn btn-outline w-full" href="../index.html">Return to Public Site</a>
+      </aside>
+
+      <div class="grid gap-6">
+        <section class="card">
+          <div class="eyebrow">Overview</div>
+          <h1 class="mb-2">Welcome back, <span data-student-name>Student</span>.</h1>
+          <p class="lead">Review your programs and credentials with audit-ready traceability.</p>
+          <div class="divider"></div>
+          <div class="grid md:grid-cols-2 gap-3">
+            <a class="btn btn-primary w-full" href="my-programs.html">View Progress</a>
+            <a class="btn btn-outline w-full" href="programs.html">Browse New Programs</a>
+          </div>
+          <div class="status mt-4" data-dashboard-status aria-live="polite">Loading your workspace...</div>
+        </section>
+
+        <section class="grid md:grid-cols-4 gap-4">
+          <div class="card stat">
+            <div class="eyebrow">Enrollments</div>
+            <strong data-stat-enrollments>--</strong>
+            <p class="small">Total programs</p>
+          </div>
+          <div class="card stat">
+            <div class="eyebrow">Active</div>
+            <strong data-stat-active>--</strong>
+            <p class="small">In progress</p>
+          </div>
+          <div class="card stat">
+            <div class="eyebrow">Certificates</div>
+            <strong data-stat-certificates>--</strong>
+            <p class="small">Issued to you</p>
+          </div>
+          <div class="card stat">
+            <div class="eyebrow">Valid</div>
+            <strong data-stat-valid-certificates>--</strong>
+            <p class="small">Publicly verifiable</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div>
+              <div class="eyebrow">Enrolled Programs</div>
+              <h2 class="mb-1">Current enrollments</h2>
+              <p class="small">Quick access to active and pending enrollments.</p>
+            </div>
+            <a class="btn btn-outline" href="my-programs.html">View My Programs</a>
+          </div>
+          <div class="divider"></div>
+          <div class="grid gap-3" data-dashboard-programs></div>
+          <p class="small text-muted hidden mt-3" data-dashboard-programs-empty>No enrollments yet. Browse programs to begin.</p>
+        </section>
+
+        <section class="card">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div>
+              <div class="eyebrow">Certificates</div>
+              <h2 class="mb-1">Issued credentials</h2>
+              <p class="small">Each certificate includes a public verification record.</p>
+            </div>
+            <a class="btn btn-outline" href="certificates.html">View Certificates</a>
+          </div>
+          <div class="divider"></div>
+          <div class="grid gap-3" data-dashboard-certificates></div>
+          <p class="small text-muted hidden mt-3" data-dashboard-certificates-empty>No certificates issued yet.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="small text-muted">Index0 | Student Portal</div>
+      <div class="small text-muted">Need support? contact@index0.tech</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/session.js"></script>
+  <script src="../assets/js/student/common.js"></script>
+  <script src="../assets/js/student/dashboard.js"></script>
+</body>
+</html>
+
+
+
+

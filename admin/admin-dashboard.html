@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard | Index0</title>
+  <meta name="description" content="Admin control center for Index0 programs, students, enrollments, and certificate governance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="hidden md:flex items-center gap-3">
+        <span class="small text-muted">Admin Console</span>
+        <span class="small">Signed in as <span data-auth-email>Admin</span></span>
+        <a class="btn btn-outline" href="../verify.html">Verify Certificate</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <button class="md:hidden btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+    </div>
+  </header>
+
+  <main class="section pt-10 pb-16" data-admin-dashboard>
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[280px_1fr] gap-8 items-start">
+      <aside class="card lg:sticky lg:top-24">
+        <div class="eyebrow">Control Center</div>
+        <h3 class="mb-2">Governance Dashboard</h3>
+        <p class="small text-muted">Program oversight, student directory, and certificate trust controls.</p>
+        <div class="divider"></div>
+        <nav class="portal-nav" aria-label="Admin navigation">
+          <a class="portal-nav-link" href="admin-dashboard.html" data-admin-nav aria-current="page">Dashboard</a>
+          <a class="portal-nav-link" href="admin-students.html" data-admin-nav>Students</a>
+          <a class="portal-nav-link" href="admin-programs.html" data-admin-nav>Programs</a>
+          <a class="portal-nav-link" href="admin-enrollments.html" data-admin-nav>Enrollments</a>
+          <a class="portal-nav-link" href="admin-certificates.html" data-admin-nav>Certificates</a>
+        </nav>
+        <div class="divider"></div>
+        <a class="btn btn-outline w-full" href="../index.html">Return to Public Site</a>
+      </aside>
+
+      <div class="grid gap-6">
+        <section class="card">
+          <div class="eyebrow">Admin Dashboard</div>
+          <h1 class="mb-2">Operational overview</h1>
+          <p class="lead">Monitor platform integrity across enrollments and certificates with audit-ready visibility.</p>
+          <div class="divider"></div>
+          <div class="grid md:grid-cols-2 gap-3">
+            <a class="btn btn-primary w-full" href="admin-program-create.html">Create Program</a>
+            <a class="btn btn-outline w-full" href="admin-certificate-issue.html">Issue Certificate</a>
+            <a class="btn btn-outline w-full" href="admin-students.html">Manage Students</a>
+            <a class="btn btn-outline w-full" href="admin-certificates.html">Certificate Ledger</a>
+          </div>
+          <div class="status mt-4" data-admin-status aria-live="polite">Loading governance metrics...</div>
+        </section>
+
+        <section class="grid md:grid-cols-4 gap-4">
+          <div class="card stat">
+            <div class="eyebrow">Students</div>
+            <strong data-metric-students>--</strong>
+            <p class="small">Total enrolled users</p>
+          </div>
+          <div class="card stat">
+            <div class="eyebrow">Programs</div>
+            <strong data-metric-programs>--</strong>
+            <p class="small">Active offerings</p>
+          </div>
+          <div class="card stat">
+            <div class="eyebrow">Certificates</div>
+            <strong data-metric-issued>--</strong>
+            <p class="small">Issued credentials</p>
+          </div>
+          <div class="card stat">
+            <div class="eyebrow">Revoked</div>
+            <strong data-metric-revoked>--</strong>
+            <p class="small">Trust interventions</p>
+          </div>
+        </section>
+
+        <section class="grid lg:grid-cols-2 gap-6">
+          <article class="card">
+            <div class="eyebrow">Trust Controls</div>
+            <h2 class="mb-3">Certificate governance</h2>
+            <p>Certificates are public trust artifacts. Issuance and revocation should follow institutional policy and audit trails.</p>
+            <div class="divider"></div>
+            <div class="grid gap-3 small text-muted">
+              <div class="portal-inline">
+                <span class="badge badge-success">Immutable</span>
+                <span>Certificates are never deleted.</span>
+              </div>
+              <div class="portal-inline">
+                <span class="badge badge-success">Verifiable</span>
+                <span>Public verification does not require login.</span>
+              </div>
+              <div class="portal-inline">
+                <span class="badge badge-danger">Revocable</span>
+                <span>Revoked records remain visible with reason.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="eyebrow">Operational Notes</div>
+            <h2 class="mb-3">Administration guidance</h2>
+            <p>Use this console to manage program offerings, oversee enrollments, and maintain the student directory.</p>
+            <div class="divider"></div>
+            <div class="grid gap-3">
+              <a class="portal-row" href="admin-programs.html">
+                <div class="portal-row-main">
+                  <div class="portal-row-title">Programs</div>
+                  <div class="portal-row-meta">
+                    <span>Activate or archive offerings</span>
+                    <span class="mono">/admin/programs</span>
+                  </div>
+                </div>
+                <div class="portal-row-side"><span class="badge">Module</span></div>
+              </a>
+              <a class="portal-row" href="admin-enrollments.html">
+                <div class="portal-row-main">
+                  <div class="portal-row-title">Enrollments</div>
+                  <div class="portal-row-meta">
+                    <span>Read-only oversight for cohort integrity</span>
+                    <span class="mono">/admin/enrollments</span>
+                  </div>
+                </div>
+                <div class="portal-row-side"><span class="badge">Module</span></div>
+              </a>
+              <a class="portal-row" href="admin-certificates.html">
+                <div class="portal-row-main">
+                  <div class="portal-row-title">Certificates</div>
+                  <div class="portal-row-meta">
+                    <span>Issue, revoke, and audit credentials</span>
+                    <span class="mono">/admin/certificates</span>
+                  </div>
+                </div>
+                <div class="portal-row-side"><span class="badge">Critical</span></div>
+              </a>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="small text-muted">Index0 | Admin Console</div>
+      <div class="small text-muted">Public trust: <a href="../verify.html" class="weight-semibold">Certificate verification</a></div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/admin/common.js"></script>
+  <script src="../assets/js/admin/dashboard.js"></script>
+</body>
+</html>
+
+

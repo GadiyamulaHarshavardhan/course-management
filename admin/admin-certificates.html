@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Certificate Management | Index0</title>
+  <meta name="description" content="Admin certificate issuance and revocation controls for Index0." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="../index.html">Index0</a>
+      <div class="hidden md:flex items-center gap-3">
+        <span class="small text-muted">Admin Console</span>
+        <span class="small">Signed in as <span data-auth-email>Admin</span></span>
+        <a class="btn btn-outline" href="admin-dashboard.html">Dashboard</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <div class="md:hidden flex items-center gap-2">
+        <a class="btn btn-outline" href="admin-dashboard.html">Dashboard</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section pt-10 pb-16" data-admin-certificates>
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[280px_1fr] gap-8 items-start">
+      <aside class="card lg:sticky lg:top-24">
+        <div class="eyebrow">Certificate Governance</div>
+        <h3 class="mb-2">Trust Ledger</h3>
+        <p class="small text-muted">Issue and revoke certificates. Records are immutable and publicly verifiable.</p>
+        <div class="divider"></div>
+        <nav class="portal-nav" aria-label="Admin navigation">
+          <a class="portal-nav-link" href="admin-dashboard.html" data-admin-nav>Dashboard</a>
+          <a class="portal-nav-link" href="admin-students.html" data-admin-nav>Students</a>
+          <a class="portal-nav-link" href="admin-programs.html" data-admin-nav>Programs</a>
+          <a class="portal-nav-link" href="admin-enrollments.html" data-admin-nav>Enrollments</a>
+          <a class="portal-nav-link" href="admin-certificates.html" data-admin-nav aria-current="page">Certificates</a>
+        </nav>
+        <div class="divider"></div>
+        <div class="grid gap-3">
+          <a class="btn btn-primary w-full" href="admin-certificate-issue.html">Issue Certificate</a>
+          <a class="btn btn-outline w-full" href="admin-certificate-revoke.html">Revoke Certificate</a>
+          <a class="btn btn-outline w-full" href="../verify.html" target="_blank" rel="noopener">Public Verification</a>
+        </div>
+      </aside>
+
+      <div class="grid gap-6">
+        <section class="card">
+          <div class="eyebrow">Certificates</div>
+          <h1 class="mb-2">Certificate table</h1>
+          <p class="lead">Every credential is tied to a unique certificate ID and a public verification record.</p>
+          <div class="divider"></div>
+          <div class="grid md:grid-cols-2 gap-4 items-end">
+            <div class="form-field">
+              <label class="small weight-semibold" for="certificateSearch">Search</label>
+              <input class="input" id="certificateSearch" type="search" placeholder="Certificate ID, student, program" data-admin-certificates-search />
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <a class="btn btn-outline w-full" href="admin-certificate-issue.html">Issue</a>
+              <a class="btn btn-outline w-full" href="admin-certificate-revoke.html">Revoke</a>
+            </div>
+          </div>
+          <div class="status mt-4" data-admin-certificates-status aria-live="polite">Loading certificates...</div>
+        </section>
+
+        <section class="card">
+          <div class="overflow-x-auto">
+            <table class="table-shell">
+              <thead>
+                <tr>
+                  <th>Certificate ID</th>
+                  <th>Student</th>
+                  <th>Program</th>
+                  <th>Issued</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody data-admin-certificates-body></tbody>
+            </table>
+          </div>
+          <p class="small text-muted hidden mt-3" data-admin-certificates-empty>No certificates found.</p>
+        </section>
+
+        <section class="card">
+          <div class="eyebrow">Policy</div>
+          <h3 class="mb-2">Revocation and permanence</h3>
+          <p class="small">Certificates are never deleted. Revocation updates status and reason; public verification reflects the new state immediately.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="small text-muted">Index0 | Admin Certificates</div>
+      <div class="small text-muted">Public verification is always available without login.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/env.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/admin/common.js"></script>
+  <script src="../assets/js/admin/certificates.js"></script>
+</body>
+</html>
+
+
