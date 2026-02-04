@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Sign In | Index0</title>
+  <meta name="description" content="Secure student access for Index0 programs and certificates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="index.html">Index0</a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="courses.html">Courses</a>
+        <a class="nav-link" href="internships.html">Internships</a>
+        <a class="nav-link" href="projects.html">Research</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-3" data-auth-guest>
+        <a class="btn btn-outline" href="verify.html">Verify Certificate</a>
+        <a class="btn btn-outline" href="login.html">Sign In</a>
+        <a class="btn btn-primary" href="signup.html">Create Account</a>
+      </div>
+      <div class="hidden md:flex items-center gap-3 hidden" data-auth-user>
+        <span class="small">Signed in as <span data-auth-email>Student</span></span>
+        <a class="btn btn-outline" href="student/dashboard.html">Dashboard</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <button class="md:hidden btn btn-outline" aria-expanded="false" data-nav-toggle>Menu</button>
+    </div>
+    <div class="md:hidden px-6 pb-4 hidden" data-nav-menu>
+      <div class="grid gap-3">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="courses.html">Courses</a>
+        <a class="nav-link" href="internships.html">Internships</a>
+        <a class="nav-link" href="projects.html">Research</a>
+        <a class="nav-link" href="verify.html">Verify Certificate</a>
+      </div>
+      <div class="grid gap-3 mt-4" data-auth-guest>
+        <a class="nav-link" href="login.html">Sign In</a>
+        <a class="nav-link" href="signup.html">Create Account</a>
+      </div>
+      <div class="grid gap-3 mt-4 hidden" data-auth-user>
+        <span class="small">Signed in as <span data-auth-email>Student</span></span>
+        <a class="nav-link" href="student/dashboard.html">Dashboard</a>
+        <button class="nav-link text-left" type="button" data-auth-signout>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-start">
+        <div>
+          <div class="eyebrow">Student Access</div>
+          <h1 class="mb-4">Secure access to your verified programs.</h1>
+          <p class="lead">Sign in to view enrollments, certificates, and academic milestones. Sessions are secured through Supabase Auth with token refresh and audit-ready trails.</p>
+          <div class="divider"></div>
+          <div class="notice">If you do not yet have an account, create one to begin your application and enrollment workflow.</div>
+        </div>
+        <div class="card">
+          <div class="grid gap-4">
+            <div class="grid gap-3">
+              <button class="btn btn-outline" type="button" data-auth-provider="google">Continue with Google</button>
+            </div>
+          <p class="small text-muted">Single sign-on requires administrator configuration.</p>
+            <div class="divider"></div>
+          </div>
+          <form class="grid gap-4" data-auth-form data-mode="login">
+            <div class="form-field">
+              <label class="small weight-semibold" for="email">Email Address</label>
+              <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="form-field">
+              <label class="small weight-semibold" for="password">Password</label>
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Sign In</button>
+            <div class="status" data-auth-status aria-live="polite">Enter your credentials to continue.</div>
+            <button class="btn btn-outline hidden" type="button" data-auth-resend>Resend confirmation email</button>
+            <p class="small text-muted">Need an account? <a href="signup.html" class="weight-semibold">Create one here</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-8">
+      <div>
+        <div class="brand-mark mb-3">Index0</div>
+        <p>Engineering education and research programs with public credential verification.</p>
+      </div>
+      <div>
+        <div class="footer-title">Programs</div>
+        <a class="footer-link" href="courses.html">Courses</a>
+        <a class="footer-link" href="internships.html">Internships</a>
+        <a class="footer-link" href="projects.html">Research Projects</a>
+      </div>
+      <div>
+        <div class="footer-title">Trust</div>
+        <a class="footer-link" href="verify.html">Certificate Verification</a>
+        <a class="footer-link" href="about.html">Governance</a>
+      </div>
+      <div>
+        <div class="footer-title">Student Access</div>
+        <a class="footer-link" href="login.html">Sign In</a>
+        <a class="footer-link" href="signup.html">Create Account</a>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <span class="footer-link">contact@index0.tech</span>
+        <span class="footer-link">Institutional partnerships</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/env.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/session.js"></script>
+</body>
+</html>
+
+

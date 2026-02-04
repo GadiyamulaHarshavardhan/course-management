@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Projects | Index0</title>
+  <meta name="description" content="Explore Index0 research projects and faculty-led initiatives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="index.html">Index0</a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="courses.html">Courses</a>
+        <a class="nav-link" href="internships.html">Internships</a>
+        <a class="nav-link active" href="projects.html">Research</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-3" data-auth-guest>
+        <a class="btn btn-outline" href="verify.html">Verify Certificate</a>
+        <a class="btn btn-outline" href="login.html">Sign In</a>
+        <a class="btn btn-primary" href="signup.html">Create Account</a>
+      </div>
+      <div class="hidden md:flex items-center gap-3 hidden" data-auth-user>
+        <span class="small">Signed in as <span data-auth-email>Student</span></span>
+        <a class="btn btn-outline" href="student/dashboard.html">Dashboard</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <button class="md:hidden btn btn-outline" aria-expanded="false" data-nav-toggle>Menu</button>
+    </div>
+    <div class="md:hidden px-6 pb-4 hidden" data-nav-menu>
+      <div class="grid gap-3">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="courses.html">Courses</a>
+        <a class="nav-link" href="internships.html">Internships</a>
+        <a class="nav-link" href="projects.html">Research</a>
+        <a class="nav-link" href="verify.html">Verify Certificate</a>
+      </div>
+      <div class="grid gap-3 mt-4" data-auth-guest>
+        <a class="nav-link" href="login.html">Sign In</a>
+        <a class="nav-link" href="signup.html">Create Account</a>
+      </div>
+      <div class="grid gap-3 mt-4 hidden" data-auth-user>
+        <span class="small">Signed in as <span data-auth-email>Student</span></span>
+        <a class="nav-link" href="student/dashboard.html">Dashboard</a>
+        <button class="nav-link text-left" type="button" data-auth-signout>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="eyebrow">Research Catalog</div>
+        <h1 class="mb-4">Applied research programs with publication pathways.</h1>
+        <p class="lead">Our projects connect students to faculty research agendas, emphasizing ethical review, reproducibility, and measurable impact.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="card" data-programs data-program-type="project">
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
+            <div>
+              <div class="eyebrow">Research Catalog</div>
+              <h2 class="mb-2">Faculty-led projects ready for collaboration.</h2>
+              <p class="small">Apply to research tracks approved by institutional review and data governance.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="badge">Index0</span>
+              <span class="badge">IRB-aligned</span>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-[1fr_auto] gap-4 items-end">
+            <div class="form-field">
+              <label class="small weight-semibold" for="projectSearch">Search projects</label>
+              <input class="input" id="projectSearch" type="search" placeholder="Signal processing, autonomous systems, sustainability..." data-programs-search />
+            </div>
+            <div class="grid gap-3">
+              <div class="tab-list" role="group" aria-label="Price filter">
+                <button class="tab tab-active" type="button" data-programs-price="all" aria-pressed="true">All</button>
+                <button class="tab" type="button" data-programs-price="free" aria-pressed="false">Free</button>
+                <button class="tab" type="button" data-programs-price="paid" aria-pressed="false">Paid</button>
+              </div>
+              <div class="form-field">
+                <label class="small weight-semibold" for="projectSort">Sort</label>
+                <select class="input" id="projectSort" data-programs-sort>
+                  <option value="name">Name</option>
+                  <option value="price">Price</option>
+                  <option value="duration">Duration</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="status mt-4" data-programs-status aria-live="polite">Loading research catalog...</div>
+          <div class="flex items-center justify-between mt-4">
+            <span class="small text-muted">Showing <span class="weight-semibold" data-programs-count>0</span> projects.</span>
+            <a class="small weight-semibold" href="student/programs.html?type=project">View in Student Portal</a>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6" data-programs-cards></div>
+          <p class="small text-muted hidden mt-4" data-programs-empty>No projects match your filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-8">
+        <div class="card">
+          <div class="eyebrow">Research Governance</div>
+          <h3 class="mb-3">Ethics and compliance embedded.</h3>
+          <p>Projects undergo institutional review and data governance checks. All deliverables are archived for reproducibility.</p>
+          <div class="divider"></div>
+          <div class="grid gap-3 small">
+            <div class="flex items-center justify-between">
+              <span>Review board cadence</span>
+              <span class="weight-semibold">Monthly</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Data handling</span>
+              <span class="weight-semibold">IRB-aligned protocols</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Output</span>
+              <span class="weight-semibold">Publication + industry report</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Participation</div>
+          <h3 class="mb-3">Selective cohorts, faculty guidance.</h3>
+          <p>Students are paired with principal investigators and report weekly progress reviews.</p>
+          <div class="divider"></div>
+          <a class="btn btn-outline" href="courses.html">Review Course Foundations</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-8">
+      <div>
+        <div class="brand-mark mb-3">Index0</div>
+        <p>Engineering education and research programs with public credential verification.</p>
+      </div>
+      <div>
+        <div class="footer-title">Programs</div>
+        <a class="footer-link" href="courses.html">Courses</a>
+        <a class="footer-link" href="internships.html">Internships</a>
+        <a class="footer-link" href="projects.html">Research Projects</a>
+      </div>
+      <div>
+        <div class="footer-title">Trust</div>
+        <a class="footer-link" href="verify.html">Certificate Verification</a>
+        <a class="footer-link" href="about.html">Governance</a>
+      </div>
+      <div>
+        <div class="footer-title">Student Access</div>
+        <a class="footer-link" href="login.html">Sign In</a>
+        <a class="footer-link" href="signup.html">Create Account</a>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <span class="footer-link">contact@index0.tech</span>
+        <span class="footer-link">Institutional partnerships</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/env.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/session.js"></script>
+  <script src="assets/js/programs.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Index0 | Engineering Education & Research</title>
+  <meta name="description" content="Index0 delivers rigorous engineering education, internships, and research projects with public certificate verification." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a class="brand-mark" href="index.html">Index0</a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="courses.html">Courses</a>
+        <a class="nav-link" href="internships.html">Internships</a>
+        <a class="nav-link" href="projects.html">Research</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-3" data-auth-guest>
+        <a class="btn btn-outline" href="verify.html">Verify Certificate</a>
+        <a class="btn btn-outline" href="login.html">Sign In</a>
+        <a class="btn btn-primary" href="signup.html">Create Account</a>
+      </div>
+      <div class="hidden md:flex items-center gap-3 hidden" data-auth-user>
+        <span class="small">Signed in as <span data-auth-email>Student</span></span>
+        <a class="btn btn-outline" href="student/dashboard.html">Dashboard</a>
+        <button class="btn btn-outline" type="button" data-auth-signout>Sign Out</button>
+      </div>
+      <button class="md:hidden btn btn-outline" aria-expanded="false" data-nav-toggle>Menu</button>
+    </div>
+    <div class="md:hidden px-6 pb-4 hidden" data-nav-menu>
+      <div class="grid gap-3">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="courses.html">Courses</a>
+        <a class="nav-link" href="internships.html">Internships</a>
+        <a class="nav-link" href="projects.html">Research</a>
+        <a class="nav-link" href="verify.html">Verify Certificate</a>
+      </div>
+      <div class="grid gap-3 mt-4" data-auth-guest>
+        <a class="nav-link" href="login.html">Sign In</a>
+        <a class="nav-link" href="signup.html">Create Account</a>
+      </div>
+      <div class="grid gap-3 mt-4 hidden" data-auth-user>
+        <span class="small">Signed in as <span data-auth-email>Student</span></span>
+        <a class="nav-link" href="student/dashboard.html">Dashboard</a>
+        <button class="nav-link text-left" type="button" data-auth-signout>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="eyebrow">Engineering Education | Research | Trust</div>
+          <h1 class="mb-5">Academic-grade engineering pathways with public, verifiable credentials.</h1>
+          <p class="lead mb-6">Index0 partners with institutions to deliver rigorous courses, industry internships, and applied research projects. Every certificate is publicly verifiable to protect academic integrity.</p>
+          <div class="flex flex-wrap gap-3">
+            <a class="btn btn-primary" href="courses.html">View Programs</a>
+            <a class="btn btn-outline" href="verify.html">Verify a Certificate</a>
+          </div>
+          <div class="divider"></div>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="stat">
+              <strong>120+</strong>
+              <span class="small text-muted">Industry-designed modules</span>
+            </div>
+            <div class="stat">
+              <strong>40+</strong>
+              <span class="small text-muted">Research partnerships</span>
+            </div>
+            <div class="stat">
+              <strong>100% traceable</strong>
+              <span class="small text-muted">Certificate verification</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Verification Snapshot</div>
+          <h2 class="mb-4">Built for public trust.</h2>
+          <p class="mb-4">Institutions, recruiters, and students can confirm credentials in seconds. Each certificate is assigned a unique immutable ID stored securely in Supabase.</p>
+          <div class="grid gap-4">
+            <div class="notice">
+              <div class="mono">IDX0-INT-2026-A9F4K2</div>
+              <div class="small">Example certificate ID</div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="badge">Status</span>
+              <span class="small weight-semibold">Valid | Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+          <div>
+            <div class="eyebrow">Programs</div>
+            <h2 class="section-title">Three pathways, one academic standard.</h2>
+            <p class="section-subtitle">Choose coursework, internships, or research projects aligned with engineering disciplines and institutional oversight.</p>
+          </div>
+          <a class="btn btn-outline" href="courses.html">View All Programs</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="card">
+            <span class="badge">Courses</span>
+            <h3>Graduate-ready curricula</h3>
+            <p>Structured, outcomes-based modules with capstone reviews and industry peer assessments.</p>
+            <div class="meta-list">
+              <span class="meta-item">12-16 weeks</span>
+              <span class="meta-item">Cohort-based</span>
+            </div>
+          </article>
+          <article class="card">
+            <span class="badge">Internships</span>
+            <h3>Industry immersion tracks</h3>
+            <p>Placement-ready internships with performance rubrics, advisor oversight, and employer reviews.</p>
+            <div class="meta-list">
+              <span class="meta-item">8-24 weeks</span>
+              <span class="meta-item">Mentor-led</span>
+            </div>
+          </article>
+          <article class="card">
+            <span class="badge">Research</span>
+            <h3>Applied research catalog</h3>
+            <p>Faculty-led projects designed for publication, lab validation, and ethical compliance.</p>
+            <div class="meta-list">
+              <span class="meta-item">Lab access</span>
+              <span class="meta-item">Publication-ready</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+          <div>
+            <div class="eyebrow">Available Now</div>
+            <h2 class="section-title">Current courses and internships.</h2>
+            <p class="section-subtitle">Public catalog highlights for the current intake cycle.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a class="btn btn-outline" href="courses.html">Full Course Catalog</a>
+            <a class="btn btn-outline" href="internships.html">Full Internship Catalog</a>
+          </div>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="card">
+            <span class="badge">Courses</span>
+            <h3 class="mb-3">Current intake</h3>
+            <div class="grid gap-3">
+              <div class="flex items-center justify-between">
+                <span>Applied Controls Engineering</span>
+                <span class="mono">IDX0-CRS-ACE</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Embedded Systems Validation</span>
+                <span class="mono">IDX0-CRS-ESV</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Sustainable Energy Systems</span>
+                <span class="mono">IDX0-CRS-SES</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">Internships</span>
+            <h3 class="mb-3">Current intake</h3>
+            <div class="grid gap-3">
+              <div class="flex items-center justify-between">
+                <span>Autonomous Systems Internship</span>
+                <span class="mono">IDX0-INT-CPS</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Energy Storage Validation</span>
+                <span class="mono">IDX0-INT-ESV</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span>Data-driven Process Optimization</span>
+                <span class="mono">IDX0-INT-DDP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-8">
+        <div class="card">
+          <div class="eyebrow">Institutional Assurance</div>
+          <h3 class="mb-3">Governance designed for academic rigor.</h3>
+          <p>Every learning path is mapped to competency frameworks, reviewed by advisors, and verified against measurable outcomes. This ensures certificates hold value in academic and enterprise environments.</p>
+          <div class="divider"></div>
+          <div class="grid gap-3">
+            <div class="flex items-center justify-between">
+              <span class="small">Curriculum review cycle</span>
+              <span class="small weight-semibold">Quarterly</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="small">Certificate auditability</span>
+              <span class="small weight-semibold">Public ledger view</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="small">Advisory board</span>
+              <span class="small weight-semibold">Academic + Industry</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Research Intelligence</div>
+          <h3 class="mb-3">Lab-to-industry pipeline.</h3>
+          <p>Index0 curates research opportunities with ethical oversight, data governance, and publication pathways.</p>
+          <div class="divider"></div>
+          <div class="grid gap-4">
+            <div>
+              <div class="small weight-semibold">Current focus areas</div>
+              <p class="small">Edge AI, sustainable systems, biomedical instrumentation, autonomous robotics.</p>
+            </div>
+            <a class="btn btn-outline" href="projects.html">Browse Research Catalog</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-5 gap-8">
+      <div>
+        <div class="brand-mark mb-3">Index0</div>
+        <p>Engineering education and research programs with public credential verification.</p>
+      </div>
+      <div>
+        <div class="footer-title">Programs</div>
+        <a class="footer-link" href="courses.html">Courses</a>
+        <a class="footer-link" href="internships.html">Internships</a>
+        <a class="footer-link" href="projects.html">Research Projects</a>
+      </div>
+      <div>
+        <div class="footer-title">Trust</div>
+        <a class="footer-link" href="verify.html">Certificate Verification</a>
+        <a class="footer-link" href="about.html">Governance</a>
+      </div>
+      <div>
+        <div class="footer-title">Student Access</div>
+        <a class="footer-link" href="login.html">Sign In</a>
+        <a class="footer-link" href="signup.html">Create Account</a>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <span class="footer-link">contact@index0.tech</span>
+        <span class="footer-link">Institutional partnerships</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/env.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/session.js"></script>
+</body>
+</html>
+
+
